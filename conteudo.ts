@@ -199,7 +199,7 @@ export const SOBRE = {
 
 export const DUVIDAS = [
   { p: 'Você atende só em Limoeiro do Norte?', r: 'Atendo presencialmente em Limoeiro do Norte e região, e a distância em qualquer cidade. As conversas e as entregas podem ser todas on-line.' },
-  { p: 'Quanto custa um projeto?', r: 'Sites têm 3 planos com preço fechado, a partir de R$ 300 de criação + R$ 60 por mês: veja em andersonprojetos.com.br/planos. Sistemas e automações dependem do que a empresa precisa: depois de uma conversa rápida, mando uma proposta por escrito com o valor fechado, sem compromisso.' },
+  { p: 'Quanto custa um projeto?', r: 'Sites têm 3 planos com preço fechado, a partir de R$ 300 de criação + R$ 60 por mês, e um valor próprio para saúde e estética, de R$ 600 de criação + R$ 50 por mês: veja em andersonprojetos.com.br/planos. Sistemas e automações dependem do que a empresa precisa: depois de uma conversa rápida, mando uma proposta por escrito com o valor fechado, sem compromisso.' },
   { p: 'Quanto tempo leva?', r: 'Um site fica pronto em até 10 dias úteis. Sistemas e automações dependem do tamanho, e o prazo vem na proposta.' },
   { p: 'Depois de pronto, quem cuida?', r: 'Eu continuo dando suporte. Ajustes, melhorias e hospedagem podem ser combinados em um plano mensal.' },
   { p: 'Preciso entender de tecnologia?', r: 'Não. Eu explico tudo de forma simples e ensino sua equipe a usar.' },
@@ -332,9 +332,18 @@ export const PLANOS: Plano[] = [
   },
 ];
 
+// Preço próprio para saúde e estética: faixa abaixo dos 3 planos e resposta do atendente virtual.
+export const PLANO_SAUDE = {
+  nome: 'Saúde e estética',
+  paraQuem: 'Para dentistas, médicos, enfermagem estética e harmonização.',
+  construcao: 'R$ 600',
+  mensal: 'R$ 50',
+  mensagem: 'Olá, Anderson! Vi a página de planos e quero um site para saúde e estética.',
+};
+
 // Todos os planos incluem.
 export const PLANOS_TODOS_INCLUEM = [
-  'Domínio próprio (o registro .com.br é pago à parte, cerca de R$ 40 por ano)',
+  'Domínio próprio incluso na mensalidade, registrado no seu nome',
   'Hospedagem, cadeado de segurança (HTTPS) e atualizações',
   'Funciona no celular, no tablet e no computador',
   'Cartão digital com QR Code',

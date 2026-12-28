@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { PALETAS_URL, PERFIL, PLANOS, PLANOS_COMPARATIVO, PLANOS_DUVIDAS, PLANOS_TODOS_INCLUEM, linkWhatsApp, type PlanoId } from '@/conteudo';
+import { PALETAS_URL, PERFIL, PLANO_SAUDE, PLANOS, PLANOS_COMPARATIVO, PLANOS_DUVIDAS, PLANOS_TODOS_INCLUEM, linkWhatsApp, type PlanoId } from '@/conteudo';
 import Surgir from '../movimento/Surgir';
 
 // Planos de site: andersonprojetos.com.br/planos. Textos e preços em /conteudo.ts (PLANOS...).
@@ -128,7 +128,25 @@ export default function Planos() {
             })}
           </div>
 
+          {/* PREÇO PRÓPRIO: SAÚDE E ESTÉTICA */}
           <Surgir className="mx-auto mt-12 max-w-6xl px-4 sm:px-6">
+            <div id="saude" className="grid scroll-mt-6 items-center gap-6 rounded-3xl bg-white p-6 shadow-xl ring-1 ring-slate-200 sm:p-8 lg:grid-cols-[1fr_auto_auto] lg:gap-12">
+              <div>
+                <h2 className="text-2xl font-bold text-slate-900">{PLANO_SAUDE.nome}</h2>
+                <p className="mt-2 text-sm leading-relaxed text-slate-600">{PLANO_SAUDE.paraQuem}</p>
+              </div>
+              <div>
+                <p className="text-sm font-medium text-slate-600">Criação</p>
+                <p className="whitespace-nowrap text-4xl font-extrabold tracking-tight text-slate-900">{PLANO_SAUDE.construcao}</p>
+                <p className="mt-1 text-base font-semibold text-slate-700">+ {PLANO_SAUDE.mensal} por mês</p>
+              </div>
+              <a href={linkWhatsApp(PLANO_SAUDE.mensagem)} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-slate-950 px-5 text-base font-bold text-white hover:bg-slate-800">
+                <IconeWhats /> Quero para saúde e estética
+              </a>
+            </div>
+          </Surgir>
+
+          <Surgir className="mx-auto mt-5 max-w-6xl px-4 sm:px-6">
             <div className="rounded-2xl bg-white p-6 ring-1 ring-slate-200 sm:p-8">
               <p className="text-sm font-bold uppercase tracking-wider text-teal-600">Todos os planos incluem</p>
               <ul className="mt-4 grid gap-3 text-sm text-slate-700 sm:grid-cols-2">
