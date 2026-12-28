@@ -1,13 +1,13 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { PALETAS_URL, PERFIL, PLANO_SAUDE, PLANOS, PLANOS_COMPARATIVO, PLANOS_DUVIDAS, PLANOS_TODOS_INCLUEM, linkWhatsApp, type PlanoId } from '@/conteudo';
+import { PALETAS_URL, PERFIL, SITE_COMPLETO, SITE_DUVIDAS, SITE_RECURSOS, linkWhatsApp } from '@/conteudo';
 import Surgir from '../movimento/Surgir';
 
-// Planos de site: andersonprojetos.com.br/planos. Textos e preços em /conteudo.ts (PLANOS...).
+// Preço do site: andersonprojetos.com.br/planos. Textos e preço em /conteudo.ts (SITE_...).
 
 const URL_PAGINA = `${PERFIL.site}/planos`;
-const titulo = `Planos de site: Básico, Médio e Avançado | ${PERFIL.marca}`;
-const descricao = 'Compare os planos de site da Anderson Projetos: o que cada um inclui, efeitos, número de páginas e preço da criação e da mensalidade.';
+const titulo = `Site completo por ${SITE_COMPLETO.construcao} + ${SITE_COMPLETO.mensal}/mês | ${PERFIL.marca}`;
+const descricao = 'Um site completo, com preço único: veja tudo o que inclui, do domínio às animações, e quanto custa a criação e a mensalidade.';
 
 export const metadata: Metadata = {
   title: titulo,
@@ -15,13 +15,6 @@ export const metadata: Metadata = {
   alternates: { canonical: URL_PAGINA },
   openGraph: { title: titulo, description: descricao, url: URL_PAGINA, siteName: PERFIL.marca, locale: 'pt_BR', type: 'website' },
 };
-
-const ORDEM: PlanoId[] = ['basico', 'medio', 'avancado'];
-const nivel = (id: PlanoId) => ORDEM.indexOf(id);
-// "R$ 1.000 a R$ 1.500" → "R$ 1.000 a 1.500" (cabe numa linha do cartão)
-const curto = (preco: string) => preco.replace(' a R$ ', ' a ');
-const faixa = (preco: string) => preco.includes(' a ');
-const mensagemPlano = (nome: string) => `Olá, Anderson! Vi a página de planos e quero um site no plano ${nome}.`;
 
 function IconeWhats({ className = 'h-5 w-5' }: { className?: string }) {
   return (
@@ -56,11 +49,11 @@ export default function Planos() {
         <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
           <Link href="/" aria-label={`${PERFIL.marca}, voltar para o site`}><Marca /></Link>
           <div className="hidden items-center gap-7 text-sm font-medium text-slate-300 md:flex">
-            <a href="#planos" className="hover:text-white">Planos</a>
-            <a href="#comparar" className="hover:text-white">Comparar</a>
+            <a href="#preco" className="hover:text-white">Preço</a>
+            <a href="#inclui" className="hover:text-white">O que inclui</a>
             <a href="#duvidas" className="hover:text-white">Dúvidas</a>
           </div>
-          <a href={linkWhatsApp('Olá, Anderson! Vi a página de planos e quero tirar uma dúvida.')} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-xl bg-white/10 px-4 py-2 text-sm font-semibold text-white ring-1 ring-white/20 hover:bg-white/15">
+          <a href={linkWhatsApp('Olá, Anderson! Vi a página de preço e quero tirar uma dúvida.')} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-xl bg-white/10 px-4 py-2 text-sm font-semibold text-white ring-1 ring-white/20 hover:bg-white/15">
             <IconeWhats className="h-4 w-4" /> <span className="hidden sm:inline">Fale comigo</span><span className="sm:hidden">Contato</span>
           </a>
         </nav>
@@ -73,129 +66,61 @@ export default function Planos() {
           <div className="pointer-events-none absolute -bottom-40 -left-32 h-[28rem] w-[28rem] rounded-full bg-indigo-500/20 blur-3xl" aria-hidden="true" />
           <div className="relative mx-auto max-w-6xl px-4 text-center sm:px-6">
             <p className="surgir inline-flex items-center gap-2 rounded-full bg-white/5 px-3 py-1 text-xs font-semibold text-teal-300 ring-1 ring-white/10">
-              <span className="h-1.5 w-1.5 rounded-full bg-teal-400" aria-hidden="true" /> Planos de site
+              <span className="h-1.5 w-1.5 rounded-full bg-teal-400" aria-hidden="true" /> Preço do site
             </p>
             <h1 className="surgir mx-auto mt-6 max-w-3xl text-4xl font-extrabold leading-[1.08] tracking-tight text-white sm:text-6xl" style={{ animationDelay: '0.08s' }}>
-              Um site do <span className="text-teal-400">tamanho do seu negócio</span>
+              Um site completo, <span className="block text-teal-400">um preço só</span>
             </h1>
             <p className="surgir mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-slate-300" style={{ animationDelay: '0.16s' }}>
-              Três níveis, com preço fechado. Todos com domínio, hospedagem, WhatsApp e cartão digital. A diferença está nos efeitos, no número de páginas e nas funções.
+              {SITE_COMPLETO.resumo}
             </p>
           </div>
         </section>
 
-        {/* CARTÕES DOS PLANOS */}
-        <section id="planos" className="relative z-10 -mt-32 scroll-mt-4">
-          <div className="mx-auto grid max-w-6xl gap-5 px-4 sm:px-6 lg:grid-cols-3 lg:items-stretch">
-            {PLANOS.map((p, i) => {
-              const escuro = p.destaque;
-              return (
-                <Surgir
-                  como="article"
-                  key={p.id}
-                  atraso={i * 0.08}
-                  className={`relative flex flex-col rounded-3xl p-6 sm:p-8 ${escuro ? 'bg-slate-900 text-white shadow-2xl ring-2 ring-teal-400 lg:-my-4' : 'bg-white text-slate-900 shadow-xl ring-1 ring-slate-200'}`}
-                >
-                  {p.destaque && (
-                    <span className="absolute -top-3 left-6 rounded-full bg-teal-400 px-3 py-1 text-xs font-bold text-slate-950 sm:left-8">Mais escolhido</span>
-                  )}
-                  <h2 className="text-2xl font-bold">{p.nome}</h2>
-                  <p className={`mt-1 text-sm ${escuro ? 'text-teal-300' : 'text-teal-700'}`}>{p.chamada}</p>
-                  <div className="mt-6">
-                    <p className="text-sm font-medium opacity-70">Criação</p>
-                    <p className={`whitespace-nowrap font-extrabold tracking-tight ${faixa(p.construcao) ? 'text-3xl' : 'text-4xl'}`}>{curto(p.construcao)}</p>
-                    <p className={`mt-1 text-base font-semibold ${escuro ? 'text-slate-200' : 'text-slate-700'}`}>+ {curto(p.mensal)} por mês</p>
-                  </div>
-                  <p className={`mt-5 text-sm leading-relaxed ${escuro ? 'text-slate-300' : 'text-slate-600'}`}>{p.paraQuem}</p>
-                  <ul className="mt-6 flex-1 space-y-2.5 text-sm">
-                    {p.inclui.map((x) => (
-                      <li key={x} className="flex gap-2.5"><Check className={escuro ? 'text-teal-400' : 'text-teal-600'} />{x}</li>
-                    ))}
-                  </ul>
-                  <a
-                    href={linkWhatsApp(mensagemPlano(p.nome))}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={`mt-8 inline-flex min-h-12 items-center justify-center gap-2 rounded-xl px-5 text-base font-bold ${escuro ? 'bg-teal-400 text-slate-950 hover:bg-teal-300' : 'bg-slate-950 text-white hover:bg-slate-800'}`}
-                  >
-                    <IconeWhats /> Quero o plano {p.nome}
-                  </a>
-                  <a href={p.exemplo} target="_blank" rel="noopener noreferrer" className={`mt-3 inline-flex items-center justify-center gap-1.5 text-sm font-semibold hover:underline ${escuro ? 'text-teal-300' : 'text-teal-700'}`}>
-                    Ver um site de exemplo neste plano <Seta />
-                  </a>
-                </Surgir>
-              );
-            })}
-          </div>
-
-          {/* PREÇO PRÓPRIO: SAÚDE E ESTÉTICA */}
-          <Surgir className="mx-auto mt-12 max-w-6xl px-4 sm:px-6">
-            <div id="saude" className="grid scroll-mt-6 items-center gap-6 rounded-3xl bg-white p-6 shadow-xl ring-1 ring-slate-200 sm:p-8 lg:grid-cols-[1fr_auto_auto] lg:gap-12">
-              <div>
-                <h2 className="text-2xl font-bold text-slate-900">{PLANO_SAUDE.nome}</h2>
-                <p className="mt-2 text-sm leading-relaxed text-slate-600">{PLANO_SAUDE.paraQuem}</p>
+        {/* PREÇO */}
+        <section id="preco" className="relative z-10 -mt-32 scroll-mt-4">
+          <div className="mx-auto max-w-6xl px-4 sm:px-6">
+            <Surgir className="grid overflow-hidden rounded-3xl bg-white shadow-2xl ring-1 ring-slate-200 lg:grid-cols-[1fr_1.4fr]">
+              <div className="flex flex-col justify-center bg-slate-900 p-7 text-white sm:p-10">
+                <h2 className="text-2xl font-bold">Site completo</h2>
+                <p className="mt-6 text-sm font-medium text-slate-300">Criação</p>
+                <p className="whitespace-nowrap text-6xl font-extrabold tracking-tight">{SITE_COMPLETO.construcao}</p>
+                <p className="mt-2 text-xl font-semibold text-teal-300">+ {SITE_COMPLETO.mensal} por mês</p>
+                <a href={linkWhatsApp(SITE_COMPLETO.mensagem)} target="_blank" rel="noopener noreferrer" className="mt-8 inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-teal-400 px-5 text-base font-bold text-slate-950 hover:bg-teal-300">
+                  <IconeWhats /> Quero o meu site
+                </a>
+                <a href={SITE_COMPLETO.exemplo} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex items-center justify-center gap-1.5 text-sm font-semibold text-teal-300 hover:underline">
+                  Ver um site de exemplo <Seta />
+                </a>
               </div>
-              <div>
-                <p className="text-sm font-medium text-slate-600">Criação</p>
-                <p className="whitespace-nowrap text-4xl font-extrabold tracking-tight text-slate-900">{PLANO_SAUDE.construcao}</p>
-                <p className="mt-1 text-base font-semibold text-slate-700">+ {PLANO_SAUDE.mensal} por mês</p>
-              </div>
-              <a href={linkWhatsApp(PLANO_SAUDE.mensagem)} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-slate-950 px-5 text-base font-bold text-white hover:bg-slate-800">
-                <IconeWhats /> Quero para saúde e estética
-              </a>
-            </div>
-          </Surgir>
-
-          <Surgir className="mx-auto mt-5 max-w-6xl px-4 sm:px-6">
-            <div className="rounded-2xl bg-white p-6 ring-1 ring-slate-200 sm:p-8">
-              <p className="text-sm font-bold uppercase tracking-wider text-teal-600">Todos os planos incluem</p>
-              <ul className="mt-4 grid gap-3 text-sm text-slate-700 sm:grid-cols-2">
-                {PLANOS_TODOS_INCLUEM.map((x) => (
+              <ul className="grid content-center gap-x-8 gap-y-4 p-7 text-sm leading-relaxed text-slate-700 sm:grid-cols-2 sm:p-10">
+                {SITE_COMPLETO.destaques.map((x) => (
                   <li key={x} className="flex gap-2.5"><Check />{x}</li>
                 ))}
               </ul>
-            </div>
-          </Surgir>
+            </Surgir>
+          </div>
         </section>
 
-        {/* COMPARATIVO */}
-        <section id="comparar" className="scroll-mt-4">
+        {/* TUDO O QUE INCLUI */}
+        <section id="inclui" className="scroll-mt-4">
           <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
             <Surgir>
-              <p className="text-sm font-bold uppercase tracking-wider text-teal-600">Comparar</p>
-              <h2 className="mt-2 max-w-2xl text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">O que tem em cada plano</h2>
-              <p className="mt-3 max-w-2xl text-slate-600">Quer um efeito específico? Veja a partir de qual plano ele entra.</p>
+              <h2 className="max-w-2xl text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">O que o seu site pode ter</h2>
+              <p className="mt-3 max-w-2xl text-slate-600">Escolhemos juntos o que ajuda o seu cliente. O preço não muda.</p>
             </Surgir>
-
-            <Surgir atraso={0.1} className="mt-10 overflow-clip rounded-2xl bg-white ring-1 ring-slate-200">
-              <div className="sticky top-0 z-10 grid grid-cols-[minmax(0,1fr)_repeat(3,3.75rem)] items-end gap-1 border-b border-slate-200 bg-white px-4 py-3 text-center text-xs font-bold text-slate-900 sm:grid-cols-[minmax(0,1fr)_repeat(3,7rem)] sm:px-6 sm:text-sm">
-                <span />
-                {PLANOS.map((p) => (
-                  <span key={p.id} className={p.destaque ? 'text-teal-700' : undefined}>{p.nome}</span>
-                ))}
-              </div>
-              {PLANOS_COMPARATIVO.map((g) => (
-                <div key={g.grupo}>
-                  <p className="bg-slate-50 px-4 py-2 text-xs font-bold uppercase tracking-wider text-slate-500 sm:px-6">{g.grupo}</p>
-                  <ul>
-                    {g.itens.map((item) => (
-                      <li key={item.nome} className="grid grid-cols-[minmax(0,1fr)_repeat(3,3.75rem)] items-center gap-1 border-t border-slate-100 px-4 py-3 text-sm text-slate-700 sm:grid-cols-[minmax(0,1fr)_repeat(3,7rem)] sm:px-6">
-                        <span>{item.nome}</span>
-                        {ORDEM.map((id) => (
-                          <span key={id} className="flex justify-center">
-                            {nivel(id) >= nivel(item.desde) ? (
-                              <><Check /><span className="sr-only">Incluso no {PLANOS[nivel(id)].nome}</span></>
-                            ) : (
-                              <><span className="text-slate-300" aria-hidden="true">—</span><span className="sr-only">Não incluso no {PLANOS[nivel(id)].nome}</span></>
-                            )}
-                          </span>
-                        ))}
-                      </li>
+            <div className="mt-10 grid gap-x-12 gap-y-10 md:grid-cols-2">
+              {SITE_RECURSOS.map((g, i) => (
+                <Surgir key={g.grupo} atraso={(i % 2) * 0.08}>
+                  <h3 className="border-b border-slate-300 pb-3 text-lg font-bold text-slate-900">{g.grupo}</h3>
+                  <ul className="mt-4 space-y-3 text-sm leading-relaxed text-slate-700">
+                    {g.itens.map((x) => (
+                      <li key={x} className="flex gap-2.5"><Check />{x}</li>
                     ))}
                   </ul>
-                </div>
+                </Surgir>
               ))}
-            </Surgir>
+            </div>
           </div>
         </section>
 
@@ -206,7 +131,7 @@ export default function Planos() {
               <p className="text-sm font-bold uppercase tracking-wider text-teal-400">Cores e fontes</p>
               <h2 className="mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl">Monte o visual do seu site antes de fechar</h2>
               <p className="mt-4 leading-relaxed text-slate-300">
-                Escolha a paleta de cores, a fonte e o formato dos cantos e veja na hora como fica. A página mostra em qual plano a combinação entra e manda a escolha direto para o meu WhatsApp.
+                Escolha a paleta de cores, a fonte e o formato dos cantos e veja na hora como fica. A página manda a escolha direto para o meu WhatsApp.
               </p>
               <a href={PALETAS_URL} target="_blank" rel="noopener noreferrer" className="mt-8 inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-teal-500 px-6 text-base font-bold text-slate-950 hover:bg-teal-400">
                 Escolher cores e fonte <Seta />
@@ -240,10 +165,10 @@ export default function Planos() {
         <section id="duvidas" className="scroll-mt-4 bg-white">
           <div className="mx-auto max-w-3xl px-4 py-20 sm:px-6">
             <Surgir>
-              <h2 className="text-center text-3xl font-bold tracking-tight text-slate-900">Dúvidas sobre os planos</h2>
+              <h2 className="text-center text-3xl font-bold tracking-tight text-slate-900">Dúvidas sobre o site</h2>
             </Surgir>
             <Surgir atraso={0.1} className="mt-10 divide-y divide-slate-100 rounded-2xl ring-1 ring-slate-200">
-              {PLANOS_DUVIDAS.map((d) => (
+              {SITE_DUVIDAS.map((d) => (
                 <details key={d.p} className="group px-5 py-4 sm:px-6">
                   <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold text-slate-900">
                     {d.p}
@@ -260,10 +185,10 @@ export default function Planos() {
         <section className="bg-teal-500">
           <div className="mx-auto max-w-4xl px-4 py-16 text-center sm:px-6">
             <Surgir>
-              <h2 className="text-3xl font-bold tracking-tight text-slate-950 sm:text-4xl">Não sabe qual plano escolher?</h2>
-              <p className="mx-auto mt-4 max-w-2xl text-slate-900/80">Me conte sobre o seu negócio. Eu indico o plano que faz sentido, sem empurrar o mais caro.</p>
-              <a href={linkWhatsApp('Olá, Anderson! Vi a página de planos e quero ajuda para escolher o meu.')} target="_blank" rel="noopener noreferrer" className="mt-8 inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-slate-950 px-7 text-base font-bold text-white hover:bg-slate-800">
-                <IconeWhats /> Me ajuda a escolher
+              <h2 className="text-3xl font-bold tracking-tight text-slate-950 sm:text-4xl">Vamos montar o seu site?</h2>
+              <p className="mx-auto mt-4 max-w-2xl text-slate-900/80">Me conte sobre o seu negócio. Eu digo o que faz sentido ter no site e quando ele fica pronto.</p>
+              <a href={linkWhatsApp('Olá, Anderson! Vi a página de preço e quero conversar sobre o meu site.')} target="_blank" rel="noopener noreferrer" className="mt-8 inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-slate-950 px-7 text-base font-bold text-white hover:bg-slate-800">
+                <IconeWhats /> Falar no WhatsApp
               </a>
             </Surgir>
           </div>
@@ -283,7 +208,7 @@ export default function Planos() {
         </div>
       </footer>
 
-      <a href={linkWhatsApp('Olá, Anderson! Vi a página de planos e quero conversar.')} target="_blank" rel="noopener noreferrer" aria-label="Falar no WhatsApp" className="fixed bottom-4 right-4 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-[#25d366] text-white shadow-xl hover:bg-[#1ebe5b]">
+      <a href={linkWhatsApp('Olá, Anderson! Vi a página de preço e quero conversar.')} target="_blank" rel="noopener noreferrer" aria-label="Falar no WhatsApp" className="fixed bottom-4 right-4 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-[#25d366] text-white shadow-xl hover:bg-[#1ebe5b]">
         <IconeWhats className="h-7 w-7" />
       </a>
     </div>
