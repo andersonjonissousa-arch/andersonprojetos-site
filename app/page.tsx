@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { CASES, DUVIDAS, FERRAMENTAS, MANIFESTO, PASSOS, PERFIL, PLANILHA_SISTEMA, SERVICOS, SOBRE, linkWhatsApp } from '@/conteudo';
+import { CASES, DUVIDAS, FERRAMENTAS, MANIFESTO, PASSOS, PERFIL, PLANILHA_SISTEMA, SERVICOS, SITES_DEMONSTRACAO, SOBRE, linkWhatsApp } from '@/conteudo';
 import BolinhasHero from './BolinhasHero';
 import CarrosselTelas from './CarrosselTelas';
 import ChatAtendente from './ChatAtendente';
@@ -54,6 +54,7 @@ function Marca({ clara = false }: { clara?: boolean }) {
 
 export default function Home() {
   const cases = CASES.filter(c => c.publicar);
+  const demonstracoes = SITES_DEMONSTRACAO.filter(d => d.publicar);
   const iniciais = PERFIL.nome.split(' ').map(p => p[0]).slice(0, 2).join('');
 
   return (
@@ -67,6 +68,7 @@ export default function Home() {
             <Link href="/planos" className="hover:text-white">Planos</Link>
             <a href="#planilha" className="hover:text-white">Planilhas</a>
             <a href="#cases" className="hover:text-white">Projetos</a>
+            {demonstracoes.length > 0 && <a href="#demonstracoes" className="hidden hover:text-white xl:inline">Demonstrações</a>}
             <a href="#como-trabalho" className="hover:text-white">Como trabalho</a>
             <a href="#sobre" className="hover:text-white">Sobre</a>
           </div>
@@ -235,6 +237,45 @@ export default function Home() {
             </div>
           </div>
         </section>
+
+        {/* SITES DE DEMONSTRAÇÃO (separados dos projetos reais) */}
+        {demonstracoes.length > 0 && (
+          <section id="demonstracoes" className="scroll-mt-4 bg-slate-950">
+            <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
+              <Surgir>
+                <p className="text-sm font-bold uppercase tracking-wider text-teal-400">Sites de demonstração</p>
+                <h2 className="mt-2 max-w-2xl text-3xl font-bold tracking-tight text-white sm:text-4xl">Abra e veja como o seu site pode ficar</h2>
+                <p className="mt-4 max-w-2xl leading-relaxed text-slate-300">Exemplos completos por segmento, para você navegar à vontade. Profissionais e contatos são fictícios.</p>
+              </Surgir>
+              <div className="mt-12 space-y-16">
+                {demonstracoes.map(d => (
+                  <Surgir como="article" key={d.id} className="grid items-center gap-10 lg:grid-cols-[1.2fr_1fr]">
+                    <JanelaNavegador endereco={`Demonstração: ${d.segmento}`}>
+                      <CarrosselTelas nome={`Demonstração de ${d.segmento}`} telas={d.telas} />
+                    </JanelaNavegador>
+                    <div>
+                      <h3 className="text-2xl font-bold text-white">{d.segmento}</h3>
+                      <p className="mt-3 leading-relaxed text-slate-300">{d.resumo}</p>
+                      <ul className="mt-5 space-y-2 text-sm text-slate-200">
+                        {d.recursos.map(r => (
+                          <li key={r} className="flex gap-2"><span className="text-teal-400" aria-hidden="true">✓</span>{r}</li>
+                        ))}
+                      </ul>
+                      <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+                        <a href={d.link} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-teal-500 px-6 text-base font-bold text-slate-950 hover:bg-teal-400">
+                          Abrir o site <Seta />
+                        </a>
+                        <a href={linkWhatsApp(`Olá, Anderson! Vi no seu site a demonstração de ${d.segmento} e quero um site assim.`)} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl px-6 text-base font-semibold text-white ring-1 ring-white/20 hover:bg-white/5">
+                          <IconeWhats /> Quero um assim
+                        </a>
+                      </div>
+                    </div>
+                  </Surgir>
+                ))}
+              </div>
+            </div>
+          </section>
+        )}
 
         {/* COMO TRABALHO */}
         <section id="como-trabalho" className="scroll-mt-4 bg-white">

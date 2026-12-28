@@ -140,6 +140,44 @@ export const CASES: Case[] = [
   },
 ];
 
+// Sites de demonstração: exemplos por segmento, com profissional e contatos fictícios.
+// Ficam separados dos projetos reais (CASES). Para incluir outro, copie um bloco da lista.
+export type SiteDemonstracao = {
+  id: string;
+  publicar: boolean;      // false = não aparece no site
+  segmento: string;
+  resumo: string;
+  recursos: string[];
+  telas: Tela[];
+  link: string;
+};
+
+export const SITES_DEMONSTRACAO: SiteDemonstracao[] = [
+  {
+    id: 'odontologia-estetica',
+    publicar: true,
+    segmento: 'Odontologia Estética',
+    resumo: 'Um site que começa pela dúvida do paciente, explica cada tratamento em linguagem simples e mostra como funciona o atendimento, até o agendamento pelo WhatsApp.',
+    recursos: [
+      'O paciente escolhe a dúvida e vê a explicação',
+      'Página própria para cada tratamento',
+      'Comparador entre resina e cerâmica',
+      'Etapas do atendimento e fotos do consultório',
+      'Página de links para a bio do Instagram',
+      'Cartão digital com QR Code',
+    ],
+    telas: [
+      { src: '/cases/demo-odontologia-1.webp', legenda: 'Página inicial' },
+      { src: '/cases/demo-odontologia-2.webp', legenda: 'O paciente começa pela dúvida' },
+      { src: '/cases/demo-odontologia-3.webp', legenda: 'Tratamentos em linguagem simples' },
+      { src: '/cases/demo-odontologia-4.webp', legenda: 'Resina e cerâmica, lado a lado' },
+      { src: '/cases/demo-odontologia-5.webp', legenda: 'Cada etapa antes de decidir' },
+      { src: '/cases/demo-odontologia-6.webp', legenda: 'Fotos do consultório' },
+    ],
+    link: 'https://template-padrao-ouro.vercel.app/previa-odontologia-estetica',
+  },
+];
+
 export const FERRAMENTAS = ['Next.js', 'React', 'Supabase', 'Vercel', 'Netlify', 'Power BI', 'AppSheet', 'Google Apps Script', 'Make', 'WhatsApp'];
 
 export const PASSOS = [
