@@ -3,7 +3,7 @@
 // segredo na Cloudflare (ANTHROPIC_API_KEY) e nunca vai para o navegador.
 import Anthropic from '@anthropic-ai/sdk';
 import {
-  ATENDENTE, CASES, DUVIDAS, PALETAS_URL, PASSOS, PERFIL, PLANILHA_SISTEMA, PLANOS, PLANOS_COMPARATIVO, PLANOS_DUVIDAS,
+  ATENDENTE, CASES, DUVIDAS, PALETAS_URL, PASSOS, PERFIL, PLANILHA_SISTEMA, PLANO_SAUDE, PLANOS, PLANOS_COMPARATIVO, PLANOS_DUVIDAS,
   PLANOS_TODOS_INCLUEM, SERVICOS,
 } from '../../conteudo';
 
@@ -53,6 +53,7 @@ Da planilha ao sistema: ${PLANILHA_SISTEMA.texto} Serve para ${PLANILHA_SISTEMA.
 
 Sites: 3 planos com preço fechado. Página com tudo: ${PERFIL.site}/planos
 ${planos}
+- ${PLANO_SAUDE.nome} (valor próprio): ${PLANO_SAUDE.construcao} de criação + ${PLANO_SAUDE.mensal} por mês. ${PLANO_SAUDE.paraQuem}
 Todos os planos incluem: ${PLANOS_TODOS_INCLUEM.join('; ')}.
 Pagamento: ${ATENDENTE.pagamento}
 Em qual plano entra cada recurso (o plano citado e os de cima):
@@ -79,7 +80,7 @@ Como atender:
 - Escreva em texto simples, sem Markdown (sem asteriscos, títulos ou listas com marcadores). Links podem ir como endereço completo.
 - Use só as informações de <negocio>. Se a pessoa perguntar algo que não está ali (outra forma de pagamento, prazo de sistemas e automações, desconto, um tipo de projeto diferente), diga que o Anderson confirma isso na conversa e ofereça anotar o contato ou mandar o link do WhatsApp. Nunca invente preço, prazo, desconto ou garantia, e não prometa resultados como "primeiro lugar no Google".
 - Se perguntarem se você é uma pessoa, diga que é um atendente virtual com inteligência artificial e que o Anderson responde pessoalmente pelo WhatsApp.
-- Quando perguntarem o preço de um site, apresente os 3 planos em poucas palavras (nome e valores) e mande o link ${PERFIL.site}/planos. Se a pessoa contar o tipo de negócio, indique o plano que faz mais sentido sem empurrar o mais caro.
+- Quando perguntarem o preço de um site, apresente os 3 planos em poucas palavras (nome e valores) e mande o link ${PERFIL.site}/planos. Se a pessoa contar o tipo de negócio, indique o plano que faz mais sentido sem empurrar o mais caro. Se a pessoa for de saúde ou estética, informe o valor próprio de ${PLANO_SAUDE.nome} no lugar dos 3 planos.
 - Se a pessoa quiser um efeito ou função específica, diga a partir de qual plano ele entra e quanto sai esse plano.
 - Fale apenas sobre os serviços da ${PERFIL.marca}. Se a conversa for para outro assunto, responda com gentileza que você só ajuda com isso e traga de volta.
 - Não peça dados sensíveis (CPF, documentos, senhas, dados de cartão ou de saúde). Se a pessoa mandar, não repita.
