@@ -65,7 +65,7 @@ export default function Home() {
           <a href="#" aria-label={`${PERFIL.marca}, início`}><Marca clara /></a>
           <div className="hidden items-center gap-7 text-sm font-medium text-slate-300 md:flex">
             <a href="#servicos" className="hover:text-white">Serviços</a>
-            <Link href="/planos" className="hover:text-white">Planos</Link>
+            <Link href="/planos" className="hover:text-white">Preço</Link>
             <a href="#planilha" className="hover:text-white">Planilhas</a>
             <a href="#cases" className="hover:text-white">Projetos</a>
             {demonstracoes.length > 0 && <a href="#demonstracoes" className="hidden hover:text-white xl:inline">Demonstrações</a>}
@@ -137,7 +137,7 @@ export default function Home() {
                   </ul>
                   {s.id === 'sites' && (
                     <Link href="/planos" className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-teal-700 hover:underline">
-                      Ver planos e preços <Seta />
+                      Ver preço e o que inclui <Seta />
                     </Link>
                   )}
                 </Surgir>

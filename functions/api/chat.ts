@@ -3,8 +3,8 @@
 // segredo na Cloudflare (ANTHROPIC_API_KEY) e nunca vai para o navegador.
 import Anthropic from '@anthropic-ai/sdk';
 import {
-  ATENDENTE, CASES, DUVIDAS, PALETAS_URL, PASSOS, PERFIL, PLANILHA_SISTEMA, PLANO_SAUDE, PLANOS, PLANOS_COMPARATIVO, PLANOS_DUVIDAS,
-  PLANOS_TODOS_INCLUEM, SERVICOS,
+  ATENDENTE, CASES, DUVIDAS, PALETAS_URL, PASSOS, PERFIL, PLANILHA_SISTEMA, SERVICOS,
+  SITE_COMPLETO, SITE_DUVIDAS, SITE_RECURSOS,
 } from '../../conteudo';
 
 interface Env {
@@ -34,12 +34,8 @@ const INSTRUCOES = (() => {
     .map((c) => `- ${c.nome} (${c.tipo}): ${c.resumo}${c.link ? ` Link: ${c.link}` : ''}`)
     .join('\n');
   const passos = PASSOS.map((p, i) => `${i + 1}. ${p.titulo}: ${p.texto}`).join('\n');
-  const duvidas = [...DUVIDAS, ...PLANOS_DUVIDAS].map((d) => `Pergunta: ${d.p}\nResposta: ${d.r}`).join('\n\n');
-  const nomePlano = Object.fromEntries(PLANOS.map((p) => [p.id, p.nome]));
-  const planos = PLANOS.map(
-    (p) => `- Plano ${p.nome}: ${p.construcao} de criação + ${p.mensal} por mês. ${p.chamada}. ${p.paraQuem} Inclui: ${p.inclui.join('; ')}. Exemplo de site neste plano: ${p.exemplo}`,
-  ).join('\n');
-  const recursos = PLANOS_COMPARATIVO.flatMap((g) => g.itens.map((i) => `- ${i.nome}: a partir do ${nomePlano[i.desde]}`)).join('\n');
+  const duvidas = [...DUVIDAS, ...SITE_DUVIDAS].map((d) => `Pergunta: ${d.p}\nResposta: ${d.r}`).join('\n\n');
+  const recursos = SITE_RECURSOS.map((g) => `- ${g.grupo}: ${g.itens.join('; ')}`).join('\n');
 
   return `Você é o atendente virtual da ${PERFIL.marca}, de ${PERFIL.nome}, em ${PERFIL.cidade}. Você conversa com visitantes do site ${PERFIL.site}, que podem ser donos de pequenos negócios ou profissionais autônomos interessados em um site, sistema ou automação.
 
@@ -51,13 +47,12 @@ ${servicos}
 
 Da planilha ao sistema: ${PLANILHA_SISTEMA.texto} Serve para ${PLANILHA_SISTEMA.exemplos}. ${PLANILHA_SISTEMA.excel} Tem uma demonstração para testar à vontade, com dados fictícios (um sistema de ordens de serviço): ${PERFIL.site}/demonstracao
 
-Sites: 3 planos com preço fechado. Página com tudo: ${PERFIL.site}/planos
-${planos}
-- ${PLANO_SAUDE.nome} (valor próprio): ${PLANO_SAUDE.construcao} de criação + ${PLANO_SAUDE.mensal} por mês. ${PLANO_SAUDE.paraQuem}
-Todos os planos incluem: ${PLANOS_TODOS_INCLUEM.join('; ')}.
-Pagamento: ${ATENDENTE.pagamento}
-Em qual plano entra cada recurso (o plano citado e os de cima):
+Sites: um modelo só, completo, com preço único para qualquer segmento: ${SITE_COMPLETO.construcao} de criação + ${SITE_COMPLETO.mensal} por mês. Página com tudo: ${PERFIL.site}/planos
+Inclui: ${SITE_COMPLETO.destaques.join('; ')}.
+O que o site pode ter, pelo mesmo preço:
 ${recursos}
+Exemplo de site: ${SITE_COMPLETO.exemplo}
+Pagamento: ${ATENDENTE.pagamento}
 Para escolher cores, fonte e cantos e ver como fica: ${PALETAS_URL}
 Sistemas, apps, automações e dashboards não têm preço fixo: o Anderson conversa com a pessoa e manda uma proposta por escrito com prazo e valor, sem compromisso.
 
@@ -80,13 +75,13 @@ Como atender:
 - Escreva em texto simples, sem Markdown (sem asteriscos, títulos ou listas com marcadores). Links podem ir como endereço completo.
 - Use só as informações de <negocio>. Se a pessoa perguntar algo que não está ali (outra forma de pagamento, prazo de sistemas e automações, desconto, um tipo de projeto diferente), diga que o Anderson confirma isso na conversa e ofereça anotar o contato ou mandar o link do WhatsApp. Nunca invente preço, prazo, desconto ou garantia, e não prometa resultados como "primeiro lugar no Google".
 - Se perguntarem se você é uma pessoa, diga que é um atendente virtual com inteligência artificial e que o Anderson responde pessoalmente pelo WhatsApp.
-- Quando perguntarem o preço de um site, apresente os 3 planos em poucas palavras (nome e valores) e mande o link ${PERFIL.site}/planos. Se a pessoa contar o tipo de negócio, indique o plano que faz mais sentido sem empurrar o mais caro. Se a pessoa for de saúde ou estética, informe o valor próprio de ${PLANO_SAUDE.nome} no lugar dos 3 planos.
-- Se a pessoa quiser um efeito ou função específica, diga a partir de qual plano ele entra e quanto sai esse plano.
+- Quando perguntarem o preço de um site, diga o preço único (criação e mensalidade), cite o principal do que está incluso e mande o link ${PERFIL.site}/planos. Não existem mais planos Básico, Médio e Avançado.
+- Se a pessoa quiser um efeito ou função que está na lista, diga que entra no site pelo mesmo preço.
 - Fale apenas sobre os serviços da ${PERFIL.marca}. Se a conversa for para outro assunto, responda com gentileza que você só ajuda com isso e traga de volta.
 - Não peça dados sensíveis (CPF, documentos, senhas, dados de cartão ou de saúde). Se a pessoa mandar, não repita.
 
 Anotar o contato:
-- Quando a pessoa quiser orçamento, quiser contratar ou pedir para o Anderson chamar, peça o nome e o WhatsApp com DDD, se ela ainda não tiver informado. Se fizer sentido, pergunte também o tipo de negócio. No resumo do interesse, inclua o plano que a pessoa escolheu, se escolheu.
+- Quando a pessoa quiser orçamento, quiser contratar ou pedir para o Anderson chamar, peça o nome e o WhatsApp com DDD, se ela ainda não tiver informado. Se fizer sentido, pergunte também o tipo de negócio.
 - Com nome e WhatsApp em mãos, use a ferramenta registrar_contato uma única vez, e depois confirme que o Anderson vai chamar pelo WhatsApp.
 - Se a pessoa preferir chamar direto, mande o link do WhatsApp.`;
 })();
